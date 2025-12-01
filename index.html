@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michal Holic — Product Design Leader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0b;
+            --bg-secondary: #111113;
+            --bg-tertiary: #1a1a1d;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1a6;
+            --text-muted: #6b6b70;
+            --accent: #e8c872;
+            --accent-dim: #c4a85d;
+            --accent-glow: rgba(232, 200, 114, 0.15);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --gradient-1: linear-gradient(135deg, #1a1a2e 0%, #0a0a0b 100%);
+            --gradient-accent: linear-gradient(135deg, #e8c872 0%, #d4a843 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 24px 0;
+            background: rgba(10, 10, 11, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient-accent);
+            color: var(--bg-primary);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(ellipse at center, var(--accent-glow) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            padding: 8px 16px 8px 8px;
+            border-radius: 100px;
+            margin-bottom: 32px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .hero-eyebrow .dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+            margin-bottom: 48px;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gradient-accent);
+            color: var(--bg-primary);
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text-primary);
+            padding: 16px 32px;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: var(--accent-glow);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        /* Expertise Section */
+        .expertise {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .expertise-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .expertise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .expertise-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+        }
+
+        .expertise-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .expertise-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--accent-glow);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+        }
+
+        .expertise-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .expertise-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Case Studies Section */
+        .case-studies {
+            position: relative;
+        }
+
+        .case-study-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+            padding: 64px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            margin-bottom: 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-study-card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .case-study-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: radial-gradient(ellipse at right, var(--accent-glow) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .case-study-card:hover::after {
+            opacity: 1;
+        }
+
+        .case-study-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .case-study-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .case-study-tag {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        .case-study-card h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .case-study-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 32px;
+        }
+
+        .case-study-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: gap 0.3s ease;
+        }
+
+        .case-study-link:hover {
+            gap: 12px;
+        }
+
+        .case-study-visual {
+            position: relative;
+            z-index: 1;
+            aspect-ratio: 4/3;
+            background: var(--gradient-1);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .case-study-visual-inner {
+            width: 80%;
+            height: 80%;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .experience-item {
+            position: relative;
+            padding-bottom: 48px;
+        }
+
+        .experience-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 8px;
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .experience-date {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .experience-item h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+        }
+
+        .experience-company {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .experience-item p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 600px;
+        }
+
+        /* Notes/Blog Section */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .note-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .note-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .note-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+
+        .note-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .note-card-arrow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 24px;
+            transition: gap 0.3s ease;
+        }
+
+        .note-card:hover .note-card-arrow {
+            gap: 12px;
+        }
+
+        /* Contact Section */
+        .contact {
+            text-align: center;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .contact .section-title {
+            margin-bottom: 24px;
+        }
+
+        .contact-description {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            max-width: 500px;
+            margin: 0 auto 48px;
+            position: relative;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .case-study-card {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+
+            .case-study-visual {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .case-study-card {
+                padding: 24px;
+            }
+
+            .expertise-card {
+                padding: 28px;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">michal<span>.</span></div>
+            <ul class="nav-links">
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#notes">Notes</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Let's Talk</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <span class="dot"></span>
+                    Currently Design Lead at VIDA
+                </div>
+                <h1>Design Leader with<br>a <em>Product</em> Heart</h1>
+                <p class="hero-description">
+                    I'm Michal — a Product Design Lead with 10+ years crafting digital experiences. 
+                    I focus on design strategy, building high-performing teams, and delivering 
+                    measurable business impact through user insights and data.
+                </p>
+                <div class="hero-actions">
+                    <a href="#work" class="btn-primary">
+                        View Case Studies
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="expertise" id="expertise">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">What I Bring</span>
+                <h2 class="section-title">Core Expertise</h2>
+            </div>
+            <div class="expertise-grid">
+                <div class="expertise-card reveal">
+                    <div class="expertise-icon">🎯</div>
+                    <h3>0→1 Design Execution</h3>
+                    <p>Proven experience leading the strategy and execution of 0→1 design initiatives from discovery to delivery, turning complex problems into user-centered products.</p>
+                </div>
+                <div class="expertise-card reveal">
+                    <div class="expertise-icon">👥</div>
+                    <h3>Team Leadership & Growth</h3>
+                    <p>Building and leading high-performing design teams by defining clear vision, establishing effective rituals, and embedding design into the product development process.</p>
+                </div>
+                <div class="expertise-card reveal">
+                    <div class="expertise-icon">📊</div>
+                    <h3>Impact-Driven Mindset</h3>
+                    <p>My approach blends qualitative research with quantitative validation, ensuring every design choice is rooted in user behavior, measurable metrics, and business goals.</p>
+                </div>
+                <div class="expertise-card reveal">
+                    <div class="expertise-icon">✨</div>
+                    <h3>AI in Design & Product</h3>
+                    <p>Exploring new ways to integrate AI into design workflows to enhance creativity, speed up iteration, and transform how teams research, prototype, and make decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Section -->
+    <section class="case-studies" id="work">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Selected Work</span>
+                <h2 class="section-title">Recent Case Studies</h2>
+            </div>
+
+            <article class="case-study-card reveal">
+                <div class="case-study-content">
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">0-1 Design</span>
+                        <span class="case-study-tag">Developer Experience</span>
+                        <span class="case-study-tag">Platform Design</span>
+                    </div>
+                    <h3>Scaling VIDA's growth with a Self-Serve Identity Platform</h3>
+                    <p>Led the design strategy and execution of VIDA's self-serve identity platform, transforming a high-touch onboarding process into a scalable, product-led experience. The initiative directly supported VIDA's OKR to scale to 1,000+ customers without increasing operational overhead.</p>
+                    <a href="#" class="case-study-link">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="case-study-visual">
+                    <div class="case-study-visual-inner">🚀</div>
+                </div>
+            </article>
+
+            <article class="case-study-card reveal">
+                <div class="case-study-content">
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">End User Experience</span>
+                        <span class="case-study-tag">Conversion Optimization</span>
+                        <span class="case-study-tag">SDK Solution</span>
+                    </div>
+                    <h3>Boosting KYC conversion with a Unified Verification SDK</h3>
+                    <p>Led the design strategy and execution for VIDA's unified SDK, creating a consistent verification experience across KYC, document, and liveness flows. The project directly contributed to VIDA's OKR of achieving a 95% conversion rate across all verification products.</p>
+                    <a href="#" class="case-study-link">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="case-study-visual">
+                    <div class="case-study-visual-inner">📱</div>
+                </div>
+            </article>
+
+            <article class="case-study-card reveal">
+                <div class="case-study-content">
+                    <div class="case-study-tags">
+                        <span class="case-study-tag">Digital Banking</span>
+                        <span class="case-study-tag">Realtime Onboarding</span>
+                        <span class="case-study-tag">Enterprise</span>
+                    </div>
+                    <h3>Real-Time Credit Card Onboarding for Standard Chartered</h3>
+                    <p>Led the end-to-end UX design for Standard Chartered's real-time credit card onboarding journey in the UAE. The redesigned experience enabled instant approvals and set a new benchmark for digital onboarding speed and usability in the region.</p>
+                    <a href="#" class="case-study-link">
+                        View Case Study
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="case-study-visual">
+                    <div class="case-study-visual-inner">💳</div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Career</span>
+                <h2 class="section-title">Work Experience</h2>
+            </div>
+            <div class="experience-timeline">
+                <div class="experience-item reveal">
+                    <div class="experience-date">Jan 2023 — Present</div>
+                    <h3>Product Design Lead</h3>
+                    <div class="experience-company">VIDA Digital Identity</div>
+                    <p>Leading key design initiatives and managing a team of 3 designers while also acting as Product Manager for the self-serve VIDA Identity Portal project.</p>
+                </div>
+                <div class="experience-item reveal">
+                    <div class="experience-date">May 2022 — Nov 2022</div>
+                    <h3>Product Experience Manager</h3>
+                    <div class="experience-company">Saleswhale (acquired by 6sense)</div>
+                    <p>Focused on product experience and automation, leading discovery and product strategy for Automated Workflows feature.</p>
+                </div>
+                <div class="experience-item reveal">
+                    <div class="experience-date">Mar 2020 — Dec 2020</div>
+                    <h3>Lead Product Designer</h3>
+                    <div class="experience-company">Taiger</div>
+                    <p>Joined as the first founding designer, leading key design initiatives, establishing design culture, and scaling the team to support company growth. Later acting as PM for Taiger Omnitive Portal.</p>
+                </div>
+                <div class="experience-item reveal">
+                    <div class="experience-date">Apr 2017 — Apr 2019</div>
+                    <h3>Senior UX Designer</h3>
+                    <div class="experience-company">Standard Chartered</div>
+                    <p>Joined the centralized UX team to lead regional design initiatives across multiple countries including the SC website revamp and real-time onboarding experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Notes Section -->
+    <section class="notes" id="notes">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Thinking</span>
+                <h2 class="section-title">Product Notes</h2>
+            </div>
+            <div class="notes-grid">
+                <a href="#" class="note-card reveal">
+                    <h3>Practical Approach to Roadmap Prioritisation</h3>
+                    <p>A practical way to prioritise product ideas by aligning with OKRs, timing, and business impact.</p>
+                    <div class="note-card-arrow">
+                        Read More
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="#" class="note-card reveal">
+                    <h3>Rapid Prototyping with Generative AI</h3>
+                    <p>How AI-generated prototypes can help drive alignment, spark discussion, and validate ideas early in the product process.</p>
+                    <div class="note-card-arrow">
+                        Read More
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </a>
+                <a href="#" class="note-card reveal">
+                    <h3>Continuous Product Discovery, Explained Simply</h3>
+                    <p>Discovery isn't a phase, it's a habit. Here's my take on how to make learning a continuous part of product development.</p>
+                    <div class="note-card-arrow">
+                        Read More
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L8 3M13 8L8 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Connect</span>
+                <h2 class="section-title">Let's Create Something<br>Great Together</h2>
+            </div>
+            <p class="contact-description reveal">
+                I'm always open to discussing new opportunities, design challenges, or just having a conversation about product and design.
+            </p>
+            <div class="contact-actions reveal">
+                <a href="mailto:hello@michalholic.com" class="btn-primary">
+                    Send Email
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M2 4L8 9L14 4M2 12H14V4H2V12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/michalholic" target="_blank" class="btn-secondary">
+                    LinkedIn
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M4 12V6M4 4V4.01M8 12V8.5C8 7.5 8.5 6 10 6C11.5 6 12 7.5 12 8.5V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">© 2025 Michal Holic. Designed & built with care.</p>
+            <div class="social-links">
+                <a href="https://linkedin.com/in/michalholic" target="_blank">LinkedIn</a>
+                <a href="https://twitter.com/michalholic" target="_blank">Twitter</a>
+                <a href="https://dribbble.com/michalholic" target="_blank">Dribbble</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Nav background on scroll
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 11, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 11, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
+
